@@ -5,12 +5,7 @@ import PortfolioTerminal from "./components/PortfolioTerminal";
 import GatoJumpscare from "./components/GatoJumpscare";
 import SectionTimeline from "./components/SectionTimeline";
 import Hero from "./components/landing/Hero";
-import About from "./components/landing/About";
-import Services from "./components/landing/Services";
-import Testimonials from "./components/landing/Testimonials";
-import Projects from "./components/landing/Projects";
-import Timeline from "./components/landing/Timeline";
-import Contact from "./components/landing/Contact";
+import Studio from "./components/landing/Studio";
 import { prefersReducedMotion } from "./hooks/hooks";
 import InstallPrompt from "./components/InstallPrompt";
 
@@ -25,15 +20,10 @@ export default function App() {
       <InstallPrompt />
       {!ready && <Preloader onDone={finish} />}
       <Hero ready={ready} />
-      <About />
-      <Services />
-      <Testimonials />
+      <Studio />
       {ready && <PortfolioTerminal />}
       {ready && <GatoJumpscare />}
       {ready && <SectionTimeline />}
-      <Projects />
-      <Timeline />
-      <Contact />
     </PageTemplate>
   );
 }

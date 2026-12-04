@@ -4,10 +4,11 @@ import { scrollToId } from "../hooks/hooks";
 const SECTIONS = [
   { id: "top", label: "Home" },
   { id: "about", label: "About" },
-  { id: "services", label: "Services" },
-  { id: "testimonials", label: "Testimonials" },
+  { id: "expertise", label: "Expertise" },
   { id: "projects", label: "Projects" },
   { id: "timeline", label: "Timeline" },
+  { id: "words", label: "Words" },
+  { id: "questions", label: "Questions" },
   { id: "contact", label: "Contact" },
 ];
 

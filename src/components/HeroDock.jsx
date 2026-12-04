@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { FlaskConical, FolderKanban, History, Layers, Mail, Quote, Send, UserRound } from "lucide-react";
+import { CircleHelp, FlaskConical, FolderKanban, History, Layers, Mail, Quote, Send, UserRound } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { scrollToId } from "../hooks/hooks";
 
@@ -21,10 +21,11 @@ function LinkedinIcon({ size = 16 }) {
 
 const sections = [
   { id: "about", title: "About", icon: UserRound },
-  { id: "services", title: "Services", icon: Layers },
+  { id: "expertise", title: "Expertise", icon: Layers },
   { id: "projects", title: "Projects", icon: FolderKanban },
   { id: "timeline", title: "Timeline", icon: History },
-  { id: "testimonials", title: "Testimonials", icon: Quote },
+  { id: "words", title: "Words", icon: Quote },
+  { id: "questions", title: "Questions", icon: CircleHelp },
   { id: "contact", title: "Contact", icon: Send },
 ];
 

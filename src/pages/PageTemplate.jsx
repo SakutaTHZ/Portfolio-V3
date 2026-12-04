@@ -3,11 +3,11 @@ import GradientWaves from "../components/GradientWaves";
 
 const menuItems = [
   { label: "Home", ariaLabel: "Go to the top", link: "#top" },
-  { label: "About", ariaLabel: "About me", link: "#about" },
-  { label: "Services", ariaLabel: "View services", link: "#services" },
+  { label: "About", ariaLabel: "Read the about section", link: "#about" },
+  { label: "Expertise", ariaLabel: "View expertise", link: "#expertise" },
   { label: "Projects", ariaLabel: "View projects", link: "#projects" },
   { label: "Timeline", ariaLabel: "View the timeline", link: "#timeline" },
-  { label: "Testimonials", ariaLabel: "Read testimonials", link: "#testimonials" },
+  { label: "Questions", ariaLabel: "Read questions", link: "#questions" },
   { label: "Contact", ariaLabel: "Go to contact", link: "#contact" },
   { label: "Playground", ariaLabel: "Open the playground", link: "/playground" },
 ];

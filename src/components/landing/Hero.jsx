@@ -78,7 +78,7 @@ export default function Hero({ ready = false }) {
     <section
       ref={sectionRef}
       id="top"
-      className="relative flex h-[100dvh] w-full items-center justify-center overflow-hidden"
+      className="sticky top-0 z-0 flex h-[100dvh] w-full items-center justify-center overflow-hidden"
       aria-labelledby="hero-title"
     >
       {/* <HologramPortrait models={models} /> */}

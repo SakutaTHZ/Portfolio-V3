@@ -500,10 +500,10 @@ export default function Studio() {
       >
         <article className="relative overflow-hidden about-card overflow-y-scroll scrollbar-none flex-col md:flex-row bg-background! p-8! pt-12! md:p-32! rounded-2xl gap-2 md:gap-8">
           <div className="z-10 w-full space-y-2">
-            <h2 id="about-title" className="about-in ">
+            <h2 id="about-title" className="about-in text-[4dvh]!">
               I’m <em>Thar Htet Zan</em>, a <em>UI/UX designer</em> and frontend
-              engineer in Yangon, with <em>a decade</em> of making interfaces
-              that are as practical as they are sharp.
+              engineer, with <em>a decade</em> of making interfaces
+              that are as practical as they are smart.
             </h2>
             <p className="about-in">
               I started in computer science at Yangon University, then moved
@@ -512,7 +512,7 @@ export default function Studio() {
             <p className="about-in text-white/30">
               Figma decides the screen. React is where it ships.
             </p>
-            <div className="about-stats my-4 md:my-12 backdrop-blur-sm">
+            <div className="about-stats flex-col md:flex-row my-4 md:my-12 backdrop-blur-sm">
               <article className="about-stat about-in">
                 <span className="corners" aria-hidden="true" />
                 <strong>10+</strong>
@@ -538,7 +538,7 @@ export default function Studio() {
             </div>
           </div>
 
-          <div className="about-in relative z-10 w-full h-full rounded-md border-4 border-black ring-4 ring-transparent outline-4 outline-amber-300">
+          <div className="about-in relative z-10 w-[45%] h-full rounded-md border-4 border-black ring-4 ring-transparent outline-4 outline-amber-300">
             <RippleDistortion
               src={profile}
               brushSize={120}

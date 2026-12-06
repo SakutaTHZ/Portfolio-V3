@@ -276,7 +276,7 @@
   padding: 1rem 0.5rem;
   overflow: hidden;
   /* border-right: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent); */
-  background-color: #0b0b0b75;
+  background-color: #0b0b0b;
 }
 
 .preloader-brand {

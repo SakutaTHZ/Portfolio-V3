@@ -498,9 +498,9 @@ export default function Studio() {
         className="about-stage pattern-bg rounded-t-2xl p-4! md:p-12!"
         aria-labelledby="about-title"
       >
-        <article className="relative overflow-hidden about-card overflow-y-scroll scrollbar-none flex-col md:flex-row bg-background! p-8! pt-20! md:p-32! rounded-2xl gap-2 md:gap-8">
+        <article className="relative overflow-hidden about-card overflow-y-scroll scrollbar-none flex-col md:flex-row bg-background! p-8! pt-12! md:p-32! rounded-2xl gap-2 md:gap-8">
           <div className="z-10 w-full space-y-2">
-            <h2 id="about-title" className="about-in">
+            <h2 id="about-title" className="about-in ">
               I’m <em>Thar Htet Zan</em>, a <em>UI/UX designer</em> and frontend
               engineer in Yangon, with <em>a decade</em> of making interfaces
               that are as practical as they are sharp.

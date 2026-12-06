@@ -500,7 +500,7 @@ export default function Studio() {
       >
         <article className="relative overflow-hidden about-card overflow-y-scroll scrollbar-none flex-col md:flex-row bg-background! p-8! pt-12! md:p-32! rounded-2xl gap-2 md:gap-8">
           <div className="z-10 w-full space-y-2">
-            <h2 id="about-title" className="about-in md:text-[4dvh]!">
+            <h2 id="about-title" className="about-in">
               I’m <em>Thar Htet Zan</em>, a <em>UI/UX designer</em> and frontend
               engineer, with <em>a decade</em> of making interfaces
               that are as practical as they are smart.

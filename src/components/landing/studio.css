@@ -27,7 +27,7 @@
 }
 
 .about-card h2 {
-  max-width: 15em;
+  max-width: 20em;
   font-size: clamp(1.55rem, 2.7vw, 2.35rem);
   font-weight: 750;
   line-height: 1.02;

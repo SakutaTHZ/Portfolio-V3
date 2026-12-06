@@ -113,7 +113,7 @@ export default function Hero({ ready = false }) {
           <div ref={nameRollRef} className="flex flex-col-reverse md:flex-col md:items-end will-change-transform">
             <HeroDock ref={figmaBarRef} />
             <h1 id="hero-title" className="text-7xl md:text-[10dvw] font-obitron p-4 pt-0 text-left md:text-center text-shadow">
-              <ShinyText
+              {/* <ShinyText
                 text="THAR HTET ZAN"
                 color="#ffffff"
                 shineColor="#FFF4DE"
@@ -131,7 +131,8 @@ export default function Hero({ ready = false }) {
                 followPointer={true}
                 pauseOnHover={false}
                 disabled={false}
-              />
+              /> */}
+              THAR HTET <span className="text-[#ffd84d]">ZAN</span>
             </h1>
           </div>
         </div>
@@ -160,7 +161,6 @@ export default function Hero({ ready = false }) {
         {/* Quick introduction */}
         
         <div ref={introRef} className="w-[75dvw] md:w-[25dvw] text-sm absolute font-normal top-20 left-4 p-4 space-y-2 will-change-transform">
-          <p className="text-md opacity-50">Hello,</p>
           <p className="text-left text-xs md:text-sm">
             <ScrambledText
               className="scrambled-text-demo p-0! m-0!"

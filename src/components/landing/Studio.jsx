@@ -4,10 +4,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { useGSAP } from "@gsap/react";
 import { prefersReducedMotion } from "@/hooks/hooks";
-import profile from "@/assets/images/goose.jpg";
+import profile from "@/assets/images/Potrait.png";
 import "./studio.css";
 import RippleDistortion from "../RippleDistortion";
 import TextLoop from "../TextLoop";
+import CircularText from "../CircularText";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, useGSAP);
 
@@ -236,6 +237,16 @@ export default function Studio() {
       let snapTween = null;
       let armed = true;
       let lastY = window.scrollY;
+      let lastT = performance.now();
+      let touchY = null;
+
+      const releaseSnap = () => {
+        snapTween?.kill();
+        snapTween = null;
+        armed = false;
+        lastY = window.scrollY;
+        lastT = performance.now();
+      };
 
       const snapStudio = (top) => {
         if (!armed || snapTween?.isActive() || gsap.isTweening(window)) return;
@@ -243,45 +254,109 @@ export default function Studio() {
         armed = false;
         snapTween = gsap.to(window, {
           scrollTo: { y, autoKill: false },
-          duration: gsap.utils.clamp(0.62, 0.9, 0.5 + top / 260),
-          ease: "elastic.out(1, 0.62)",
+          duration: gsap.utils.clamp(0.34, 0.5, 0.28 + top / 420),
+          ease: "power3.out",
           overwrite: true,
           onComplete: () => {
             snapTween = null;
             lastY = window.scrollY;
+            lastT = performance.now();
           },
         });
       };
 
       const onScroll = () => {
+        const now = performance.now();
         const y = window.scrollY;
         const dy = y - lastY;
+        const dt = Math.max(16, now - lastT);
         lastY = y;
+        lastT = now;
         const top = studio.getBoundingClientRect().top;
-        if (top > STUDIO_SNAP_RANGE) armed = true;
+
         if (snapTween?.isActive() || gsap.isTweening(window)) return;
-        if (!armed || dy <= 0 || top <= 0 || top > STUDIO_SNAP_RANGE) return;
+
+        if (top > STUDIO_SNAP_RANGE || top < -STUDIO_SNAP_RANGE) {
+          armed = true;
+          return;
+        }
+
+        const speed = (Math.abs(dy) / dt) * 1000;
+        if (speed > 1800) {
+          armed = false;
+          return;
+        }
+
+        if (!armed || dy <= 0 || top <= 4 || top > STUDIO_SNAP_RANGE) return;
         snapStudio(top);
+      };
+
+      const wheelPixels = (event) => {
+        if (event.deltaMode === 1) return event.deltaY * 16;
+        if (event.deltaMode === 2) return event.deltaY * window.innerHeight;
+        return event.deltaY;
       };
 
       const onWheel = (event) => {
         if (!snapTween?.isActive()) return;
-        if (event.deltaY < 0) {
-          snapTween.kill();
-          snapTween = null;
-          lastY = window.scrollY;
+        const delta = wheelPixels(event);
+        if (delta < 0 || delta > 40) {
+          releaseSnap();
           return;
         }
         event.preventDefault();
       };
 
+      const onTouchStart = (event) => {
+        touchY = event.touches[0]?.clientY ?? null;
+      };
+
       const onTouchMove = (event) => {
-        if (snapTween?.isActive()) event.preventDefault();
+        const y = event.touches[0]?.clientY;
+        if (y == null) return;
+        const delta = touchY == null ? 0 : touchY - y;
+        touchY = y;
+        if (!snapTween?.isActive()) return;
+        if (Math.abs(delta) > 12) releaseSnap();
+        else event.preventDefault();
       };
 
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
       window.addEventListener("touchmove", onTouchMove, { passive: false });
+
+      const about = studio.querySelector("#about");
+      const aboutItems = about.querySelectorAll(".about-in");
+      gsap.from(aboutItems, {
+        y: 36,
+        autoAlpha: 0,
+        duration: 0.95,
+        ease: "power3.out",
+        stagger: 0.08,
+        scrollTrigger: {
+          trigger: about,
+          start: "top 72%",
+          once: true,
+        },
+        onComplete: () =>
+          gsap.set(aboutItems, { clearProps: "transform,opacity,visibility" }),
+      });
+
+      gsap.fromTo(
+        about.querySelector(".about-card"),
+        { scale: 0.86, transformOrigin: "50% 46%" },
+        {
+          scale: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: about,
+            start: "top bottom",
+            end: "top top",
+            scrub: true,
+          },
+        },
+      );
 
       const settle = (el) =>
         gsap.set(el, { clearProps: "transform,opacity,visibility" });
@@ -338,6 +413,7 @@ export default function Studio() {
         snapTween?.kill();
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("wheel", onWheel);
+        window.removeEventListener("touchstart", onTouchStart);
         window.removeEventListener("touchmove", onTouchMove);
       };
     },
@@ -424,20 +500,20 @@ export default function Studio() {
       >
         <article className="relative overflow-hidden about-card overflow-y-scroll scrollbar-none flex-col md:flex-row bg-background! p-8! pt-20! md:p-32! rounded-2xl gap-2 md:gap-8">
           <div className="z-10 w-full space-y-2">
-            <h2 id="about-title">
+            <h2 id="about-title" className="about-in">
               I’m <em>Thar Htet Zan</em>, a <em>UI/UX designer</em> and frontend
               engineer in Yangon, with <em>a decade</em> of making interfaces
               that are as practical as they are sharp.
             </h2>
-            <p>
+            <p className="about-in">
               I started in computer science at Yangon University, then moved
               from Java and PHP into the interface.
             </p>
-            <p className="text-white/30">
+            <p className="about-in text-white/30">
               Figma decides the screen. React is where it ships.
             </p>
             <div className="about-stats my-4 md:my-12 backdrop-blur-sm">
-              <article className="about-stat">
+              <article className="about-stat about-in">
                 <span className="corners" aria-hidden="true" />
                 <strong>10+</strong>
                 <div>
@@ -448,7 +524,7 @@ export default function Studio() {
                   </p>
                 </div>
               </article>
-              <article className="about-stat">
+              <article className="about-stat about-in">
                 <span className="corners" aria-hidden="true" />
                 <strong>{work.length}</strong>
                 <div>
@@ -462,14 +538,14 @@ export default function Studio() {
             </div>
           </div>
 
-          <div className="z-10 w-full h-full rounded-md overflow-hidden border-4 border-black ring-4 ring-transparent outline-4 outline-amber-300">
+          <div className="about-in relative z-10 w-full h-full rounded-md border-4 border-black ring-4 ring-transparent outline-4 outline-amber-300">
             <RippleDistortion
               src={profile}
               brushSize={120}
               strength={0.1}
               swirl={1}
               rings={4}
-              grayscale={false}
+              grayscale={true}
               spread={5}
               fade={3}
               spacing={15}
@@ -483,36 +559,57 @@ export default function Studio() {
               quality="low"
               enabled
             />
+            <div className="absolute -top-20 -right-20 flex justify-center items-center">
+              <CircularText
+                text="Developer*Designer*"
+                onHover="speedUp"
+                direction="clockwise"
+                spinDuration={20}
+                size={160}
+                fontSize={24}
+                draggable
+                hoverTilt={20}
+                className="custom-class"
+                tilt={0}
+                fontWeight={900}
+                letterSpacing={0}
+                startAngle={0}
+                repeat={1}
+                fill
+                ring={false}
+              />
+            </div>
           </div>
-          <div className="absolute w-full bottom-0 md:bottom-[-45%] left-0"
-          >
-            <TextLoop
-            text="Thar Htet Zan ✦ SakutaTHZ"
-            shape="wave"
-            speed={90}
-            direction="forward"
-            separator="✦"
-            curviness={50}
-            tilt={10}
-            fontSize={32}
-            fontWeight={800}
-            letterSpacing={2}
-            uppercase
-            ribbon
-            ribbonColor="#ffd84d"
-            ribbonWidth={75}
-            edgeFade={0}
-            cross={false}
-            crossAngle={25}
-            draggable
-            scrollBoost={0}
-            outline={false}
-            pauseOnHover
-            outlineWidth={1.5}
-            color="#000000"
-          />
+
+          <div className="about-in absolute w-full h-full inset-0 overflow-hidden">
+            <div className="absolute bottom-0 md:bottom-[-50%] w-full">
+              <TextLoop
+                text="Thar Htet Zan ✦ SakutaTHZ"
+                shape="wave"
+                speed={90}
+                direction="forward"
+                separator="✦"
+                curviness={50}
+                tilt={15}
+                fontSize={32}
+                fontWeight={800}
+                letterSpacing={2}
+                uppercase
+                ribbon
+                ribbonColor="#ffd84d"
+                ribbonWidth={75}
+                edgeFade={0}
+                cross={false}
+                crossAngle={25}
+                draggable
+                scrollBoost={0}
+                outline={false}
+                pauseOnHover
+                outlineWidth={1.5}
+                color="#000000"
+              />
+            </div>
           </div>
-          
         </article>
       </section>
 

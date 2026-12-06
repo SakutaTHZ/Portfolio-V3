@@ -23,6 +23,7 @@
   margin: 0;
   padding: 0;
   background: transparent;
+  will-change: transform;
 }
 
 .about-card h2 {

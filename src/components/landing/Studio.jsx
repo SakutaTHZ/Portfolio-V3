@@ -7,6 +7,7 @@ import { prefersReducedMotion } from "@/hooks/hooks";
 import profile from "@/assets/images/goose.jpg";
 import "./studio.css";
 import RippleDistortion from "../RippleDistortion";
+import TextLoop from "../TextLoop";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, useGSAP);
 
@@ -421,8 +422,8 @@ export default function Studio() {
         className="about-stage pattern-bg rounded-t-2xl p-4! md:p-12!"
         aria-labelledby="about-title"
       >
-        <article className="about-card overflow-y-scroll scrollbar-none flex-col md:flex-row bg-background! p-8! pt-20! md:p-32! rounded-2xl gap-2 md:gap-8">
-          <div className="w-full space-y-2">
+        <article className="relative overflow-hidden about-card overflow-y-scroll scrollbar-none flex-col md:flex-row bg-background! p-8! pt-20! md:p-32! rounded-2xl gap-2 md:gap-8">
+          <div className="z-10 w-full space-y-2">
             <h2 id="about-title">
               I’m <em>Thar Htet Zan</em>, a <em>UI/UX designer</em> and frontend
               engineer in Yangon, with <em>a decade</em> of making interfaces
@@ -432,8 +433,10 @@ export default function Studio() {
               I started in computer science at Yangon University, then moved
               from Java and PHP into the interface.
             </p>
-            <p className="text-white/30">Figma decides the screen. React is where it ships.</p>
-            <div className="about-stats my-4 md:my-12">
+            <p className="text-white/30">
+              Figma decides the screen. React is where it ships.
+            </p>
+            <div className="about-stats my-4 md:my-12 backdrop-blur-sm">
               <article className="about-stat">
                 <span className="corners" aria-hidden="true" />
                 <strong>10+</strong>
@@ -459,33 +462,57 @@ export default function Studio() {
             </div>
           </div>
 
-          <div className="w-full h-full">
-            {/* <img
-              src='https://i.pinimg.com/1200x/9e/4d/1c/9e4d1cecca95f52dce09055bc2bc1886.jpg'
-              alt="profile"
-              className="w-full h-full object-cover"
-            /> */}
+          <div className="z-10 w-full h-full rounded-md overflow-hidden border-4 border-black ring-4 ring-transparent outline-4 outline-amber-300">
             <RippleDistortion
-    src={profile}
-    brushSize={150}
-    strength={0.2}
-    swirl={1}
-    rings={4}
-    grayscale
-    spread={5}
-    fade={3}
-    spacing={15}
-    dispersion={0}
-    glint={0}
-    tint="#a855f7"
-    tintAmount={0.1}
-    highlightColor="#ffffff"
-    trigger="hover"
-    clickStrength={2}
-    quality="low"
-    enabled
-/>
+              src={profile}
+              brushSize={120}
+              strength={0.1}
+              swirl={1}
+              rings={4}
+              grayscale={false}
+              spread={5}
+              fade={3}
+              spacing={15}
+              dispersion={0.5}
+              glint={0}
+              tint="#a855f7"
+              tintAmount={0.05}
+              highlightColor="#ffffff"
+              trigger="hover"
+              clickStrength={2}
+              quality="low"
+              enabled
+            />
           </div>
+          <div className="absolute w-full bottom-0 md:bottom-[-45%] left-0"
+          >
+            <TextLoop
+            text="Thar Htet Zan ✦ SakutaTHZ"
+            shape="wave"
+            speed={90}
+            direction="forward"
+            separator="✦"
+            curviness={50}
+            tilt={10}
+            fontSize={32}
+            fontWeight={800}
+            letterSpacing={2}
+            uppercase
+            ribbon
+            ribbonColor="#ffd84d"
+            ribbonWidth={75}
+            edgeFade={0}
+            cross={false}
+            crossAngle={25}
+            draggable
+            scrollBoost={0}
+            outline={false}
+            pauseOnHover
+            outlineWidth={1.5}
+            color="#000000"
+          />
+          </div>
+          
         </article>
       </section>
 

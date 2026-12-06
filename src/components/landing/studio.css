@@ -9,14 +9,15 @@
 
 .about-stage {
   display: flex;
-  min-height: 100svh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  overflow: s;
   padding: 5.25rem clamp(1.15rem, 2.6vw, 2.4rem) clamp(1.15rem, 2.6vw, 2.4rem);
 }
 
 .about-card {
-  display: grid;
+  display: flex;
   flex: 1;
-  gap: 1.35rem 1.75rem;
   align-content: space-between;
   width: 100%;
   margin: 0;
@@ -52,11 +53,13 @@
 }
 
 .about-stats {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.85rem;
 }
 
 .about-stat {
+  width: 100%;
   position: relative;
   display: flex;
   align-items: center;
@@ -106,10 +109,14 @@
 
 .about-side {
   display: flex;
-  flex-direction: column;
   justify-content: center;
   gap: 1.15rem;
   min-width: 0;
+}
+
+.about-ripple {
+  width: min(340px, 100%);
+  aspect-ratio: 1;
 }
 
 .about-marquee {

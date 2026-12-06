@@ -1,12 +1,16 @@
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { useGSAP } from "@gsap/react";
 import { prefersReducedMotion } from "@/hooks/hooks";
-import portrait from "@/assets/images/SakutaCard.png";
+import profile from "@/assets/images/goose.jpg";
 import "./studio.css";
+import RippleDistortion from "../RippleDistortion";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, useGSAP);
+
+const STUDIO_SNAP_RANGE = 100;
 
 const expertise = [
   {
@@ -226,6 +230,58 @@ export default function Studio() {
     () => {
       if (prefersReducedMotion()) return;
 
+      const studio = root.current;
+      if (!studio) return;
+      let snapTween = null;
+      let armed = true;
+      let lastY = window.scrollY;
+
+      const snapStudio = (top) => {
+        if (!armed || snapTween?.isActive() || gsap.isTweening(window)) return;
+        const y = window.scrollY + top;
+        armed = false;
+        snapTween = gsap.to(window, {
+          scrollTo: { y, autoKill: false },
+          duration: gsap.utils.clamp(0.62, 0.9, 0.5 + top / 260),
+          ease: "elastic.out(1, 0.62)",
+          overwrite: true,
+          onComplete: () => {
+            snapTween = null;
+            lastY = window.scrollY;
+          },
+        });
+      };
+
+      const onScroll = () => {
+        const y = window.scrollY;
+        const dy = y - lastY;
+        lastY = y;
+        const top = studio.getBoundingClientRect().top;
+        if (top > STUDIO_SNAP_RANGE) armed = true;
+        if (snapTween?.isActive() || gsap.isTweening(window)) return;
+        if (!armed || dy <= 0 || top <= 0 || top > STUDIO_SNAP_RANGE) return;
+        snapStudio(top);
+      };
+
+      const onWheel = (event) => {
+        if (!snapTween?.isActive()) return;
+        if (event.deltaY < 0) {
+          snapTween.kill();
+          snapTween = null;
+          lastY = window.scrollY;
+          return;
+        }
+        event.preventDefault();
+      };
+
+      const onTouchMove = (event) => {
+        if (snapTween?.isActive()) event.preventDefault();
+      };
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("wheel", onWheel, { passive: false });
+      window.addEventListener("touchmove", onTouchMove, { passive: false });
+
       const settle = (el) =>
         gsap.set(el, { clearProps: "transform,opacity,visibility" });
 
@@ -276,6 +332,13 @@ export default function Studio() {
           onComplete: () => settle(el),
         });
       });
+
+      return () => {
+        snapTween?.kill();
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("wheel", onWheel);
+        window.removeEventListener("touchmove", onTouchMove);
+      };
     },
     { scope: root },
   );
@@ -355,11 +418,11 @@ export default function Studio() {
     <div className="studio" ref={root}>
       <section
         id="about"
-        className="about-stage bg-white/10 rounded-t-2xl p-4! md:p-12!"
+        className="about-stage pattern-bg rounded-t-2xl p-4! md:p-12!"
         aria-labelledby="about-title"
       >
-        <article className="about-card bg-background! p-8! pt-24! md:p-12! rounded-2xl">
-          <div className="about-copy">
+        <article className="about-card overflow-y-scroll scrollbar-none flex-col md:flex-row bg-background! p-8! pt-20! md:p-32! rounded-2xl gap-2 md:gap-8">
+          <div className="w-full space-y-2">
             <h2 id="about-title">
               I’m <em>Thar Htet Zan</em>, a <em>UI/UX designer</em> and frontend
               engineer in Yangon, with <em>a decade</em> of making interfaces
@@ -369,8 +432,8 @@ export default function Studio() {
               I started in computer science at Yangon University, then moved
               from Java and PHP into the interface.
             </p>
-            <p>Figma decides the screen. React is where it ships.</p>
-            <div className="about-stats my-12">
+            <p className="text-white/30">Figma decides the screen. React is where it ships.</p>
+            <div className="about-stats my-4 md:my-12">
               <article className="about-stat">
                 <span className="corners" aria-hidden="true" />
                 <strong>10+</strong>
@@ -396,8 +459,32 @@ export default function Studio() {
             </div>
           </div>
 
-          <div className="about-side">
-           
+          <div className="w-full h-full">
+            {/* <img
+              src='https://i.pinimg.com/1200x/9e/4d/1c/9e4d1cecca95f52dce09055bc2bc1886.jpg'
+              alt="profile"
+              className="w-full h-full object-cover"
+            /> */}
+            <RippleDistortion
+    src={profile}
+    brushSize={150}
+    strength={0.2}
+    swirl={1}
+    rings={4}
+    grayscale
+    spread={5}
+    fade={3}
+    spacing={15}
+    dispersion={0}
+    glint={0}
+    tint="#a855f7"
+    tintAmount={0.1}
+    highlightColor="#ffffff"
+    trigger="hover"
+    clickStrength={2}
+    quality="low"
+    enabled
+/>
           </div>
         </article>
       </section>

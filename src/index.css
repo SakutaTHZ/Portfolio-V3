@@ -159,7 +159,7 @@
   --secondary-foreground: var(--surface-foreground);
   --muted: #262626;
   --muted-foreground: #a3a3a3;
-  --accent: #ff5b3e;
+  --accent: #ffd84d;
   --accent-foreground: #111111;
   --destructive: oklch(0.577 0.245 27.325);
   --border: #333333;
@@ -316,3 +316,9 @@
 }
 
 
+.pattern-bg{
+  background-color: #242424;
+opacity: 1;
+background-image: radial-gradient(circle at center center, #a9a9a910, #E5E5F710), repeating-radial-gradient(circle at center center, #a9a9a9, #a9a9a950, 10px, transparent 20px, transparent 10px);
+background-blend-mode: multiply;
+}

@@ -500,7 +500,7 @@ export default function Studio() {
       >
         <article className="relative overflow-hidden about-card overflow-y-scroll scrollbar-none flex-col md:flex-row bg-background! p-8! pt-12! md:p-32! rounded-2xl gap-2 md:gap-8">
           <div className="z-10 w-full space-y-2">
-            <h2 id="about-title" className="about-in text-[4dvh]!">
+            <h2 id="about-title" className="about-in md:text-[4dvh]!">
               I’m <em>Thar Htet Zan</em>, a <em>UI/UX designer</em> and frontend
               engineer, with <em>a decade</em> of making interfaces
               that are as practical as they are smart.
@@ -538,7 +538,7 @@ export default function Studio() {
             </div>
           </div>
 
-          <div className="about-in relative z-10 w-[45%] h-full rounded-md border-4 border-black ring-4 ring-transparent outline-4 outline-amber-300">
+          <div className="about-in relative z-10 w-full md:w-[45%] h-full rounded-md border-4 border-black ring-4 ring-transparent outline-4 outline-amber-300">
             <RippleDistortion
               src={profile}
               brushSize={120}
